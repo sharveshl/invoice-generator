@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — InvoiceFlow</title>
+    <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">⚡</div>
+                <span class="brand-name">InvoiceFlow</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/index.html" class="nav-link active">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="/create-invoice.html" class="nav-link">
+                    <span class="nav-icon">📝</span> New Invoice
+                </a>
+                <a href="/invoices.html" class="nav-link">
+                    <span class="nav-icon">📄</span> Invoices
+                </a>
+                <a href="/customers.html" class="nav-link">
+                    <span class="nav-icon">👥</span> Customers
+                </a>
+                <a href="/senders.html" class="nav-link">
+                    <span class="nav-icon">🏢</span> Senders
+                </a>
+                <a href="/products.html" class="nav-link">
+                    <span class="nav-icon">📦</span> Products
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-email" id="userEmail">user@email.com</div>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn" title="Sign out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Overview of your invoices</p>
+                </div>
+                <a href="/create-invoice.html" class="btn-primary">
+                    <span>+</span> New Invoice
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Invoices</div>
+                    <div class="stat-value accent" id="statTotal">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Revenue</div>
+                    <div class="stat-value green" id="statRevenue">₹0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Customers</div>
+                    <div class="stat-value" id="statCustomers">0</div>
+                </div>
+            </div>
+
+            <!-- Recent Invoices -->
+            <h2 class="section-title">Recent Invoices</h2>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoicesTableBody">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+                <div class="empty-state" id="emptyState" style="display:none;">
+                    <div class="empty-icon">📋</div>
+                    <p>No invoices yet. Create your first invoice!</p>
+                    <a href="/create-invoice.html" class="btn-primary">+ New Invoice</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="/js/firebase-config.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+
+</html>
