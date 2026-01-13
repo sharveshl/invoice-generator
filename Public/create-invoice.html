@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Invoice — InvoiceFlow</title>
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/invoice.css" />
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">⚡</div>
+                <span class="brand-name">InvoiceFlow</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/index.html" class="nav-link">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="/create-invoice.html" class="nav-link active">
+                    <span class="nav-icon">📝</span> New Invoice
+                </a>
+                <a href="/invoices.html" class="nav-link">
+                    <span class="nav-icon">📄</span> Invoices
+                </a>
+                <a href="/customers.html" class="nav-link">
+                    <span class="nav-icon">👥</span> Customers
+                </a>
+                <a href="/senders.html" class="nav-link">
+                    <span class="nav-icon">🏢</span> Senders
+                </a>
+                <a href="/products.html" class="nav-link">
+                    <span class="nav-icon">📦</span> Products
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-email" id="userEmail">user@email.com</div>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn" title="Sign out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Create Invoice</h1>
+                    <p>Fill in the details below to generate a new invoice</p>
+                </div>
+            </div>
+
+            <!-- Invoice Meta -->
+            <div class="form-section">
+                <div class="form-section-title">📋 Invoice Details</div>
+                <div class="form-row four-col">
+                    <div class="invoice-field">
+                        <label>Invoice #</label>
+                        <input type="text" id="invoiceNumber" placeholder="INV-001" />
+                    </div>
+                    <div class="invoice-field">
+                        <label>Date</label>
+                        <input type="date" id="invoiceDate" />
+                    </div>
+                    <div class="invoice-field">
+                        <label>Due Date</label>
+                        <input type="date" id="dueDate" />
+                    </div>
+                    <div class="invoice-field">
+                        <label>Customer ID</label>
+                        <input type="text" id="customerId" placeholder="Optional" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- From / To -->
+            <div class="form-row">
+                <!-- FROM -->
+                <div class="form-section">
+                    <div class="form-section-title">🏢 From (Your Business)</div>
+                    <div class="invoice-field" style="margin-bottom:14px;">
+                        <label>Select Sender</label>
+                        <div class="select-wrapper">
+                            <select id="senderSelect">
+                                <option value="">— Select —</option>
+                            </select>
+                            <button class="btn-add-new" id="btnAddSender" title="Add New Sender">+</button>
+                        </div>
+                    </div>
+                    <div id="senderPreview" style="font-size:13px;color:#9ca3af;line-height:1.7;min-height:80px;"></div>
+                </div>
+
+                <!-- TO -->
+                <div class="form-section">
+                    <div class="form-section-title">👤 Bill To (Customer)</div>
+                    <div class="invoice-field" style="margin-bottom:14px;">
+                        <label>Select Customer</label>
+                        <div class="select-wrapper">
+                            <select id="customerSelect">
+                                <option value="">— Select —</option>
+                            </select>
+                            <button class="btn-add-new" id="btnAddCustomer" title="Add New Customer">+</button>
+                        </div>
+                    </div>
+                    <div id="customerPreview" style="font-size:13px;color:#9ca3af;line-height:1.7;min-height:80px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Line Items -->
+            <div class="form-section">
+                <div class="form-section-title">📦 Items</div>
+                <div class="items-table-wrapper">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th style="width:22%">Product</th>
+                                <th style="width:20%">Description</th>
+                                <th style="width:10%">P/N</th>
+                                <th style="width:8%">Stock</th>
+                                <th style="width:8%">QTY</th>
+                                <th style="width:12%">Unit Price</th>
+                                <th style="width:12%">Amount</th>
+                                <th style="width:4%"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsBody">
+                            <!-- Rows added by JS -->
+                        </tbody>
+                    </table>
+                    <button class="btn-add-row" id="btnAddRow">+ Add Item</button>
+                </div>
+
+                <!-- Totals -->
+                <div class="totals-section">
+                    <div class="totals-table">
+                        <div class="totals-row readonly">
+                            <label>Subtotal</label>
+                            <input type="text" id="subtotal" value="0.00" readonly />
+                        </div>
+                        <div class="totals-row">
+                            <label>Discount (₹)</label>
+                            <input type="number" id="discount" value="0" min="0" step="0.01" />
+                        </div>
+                        <div class="totals-row readonly">
+                            <label>Subtotal Less Discount</label>
+                            <input type="text" id="subtotalLessDiscount" value="0.00" readonly />
+                        </div>
+                        <div class="totals-row">
+                            <label>Tax Rate (%)</label>
+                            <input type="number" id="taxRate" value="0" min="0" step="0.01" />
+                        </div>
+                        <div class="totals-row readonly">
+                            <label>Total Tax</label>
+                            <input type="text" id="taxAmount" value="0.00" readonly />
+                        </div>
+                        <div class="totals-row">
+                            <label>Shipping (₹)</label>
+                            <input type="number" id="shipping" value="0" min="0" step="0.01" />
+                        </div>
+                        <div class="totals-row balance-due">
+                            <label>BALANCE DUE</label>
+                            <span class="balance-value" id="balanceDue">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-section">
+                <div class="form-section-title">📝 Notes / Payment Instructions</div>
+                <div class="invoice-field">
+                    <textarea id="notes"
+                        placeholder="Payment due on [date], please make check(s) payable to [Company Name]..."></textarea>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+                <button class="btn-secondary" id="btnPreview">👁 Preview</button>
+                <button class="btn-primary" id="btnSave">💾 Save Invoice</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Sender Modal -->
+    <div class="modal-overlay" id="senderModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add New Sender</h2>
+                <button class="modal-close" onclick="closeSenderModal()">×</button>
+            </div>
+            <div class="modal-form">
+                <div class="invoice-field">
+                    <label>Company Name *</label>
+                    <input type="text" id="senderName" placeholder="Your Company Name" />
+                </div>
+                <div class="invoice-field">
+                    <label>Address</label>
+                    <input type="text" id="senderAddress" placeholder="Street Address" />
+                </div>
+                <div class="invoice-field">
+                    <label>City, State, ZIP</label>
+                    <input type="text" id="senderCity" placeholder="City, ST, ZIP" />
+                </div>
+                <div class="invoice-field">
+                    <label>Phone</label>
+                    <input type="tel" id="senderPhone" placeholder="(123) 456-7890" />
+                </div>
+                <div class="invoice-field">
+                    <label>Email</label>
+                    <input type="email" id="senderEmailInput" placeholder="email@company.com" />
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeSenderModal()">Cancel</button>
+                    <button class="btn-primary" id="btnSaveSender">Save Sender</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div class="modal-overlay" id="customerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add New Customer</h2>
+                <button class="modal-close" onclick="closeCustomerModal()">×</button>
+            </div>
+            <div class="modal-form">
+                <div class="invoice-field">
+                    <label>Name *</label>
+                    <input type="text" id="custName" placeholder="Customer Name" />
+                </div>
+                <div class="invoice-field">
+                    <label>Company</label>
+                    <input type="text" id="custCompany" placeholder="Company Name" />
+                </div>
+                <div class="invoice-field">
+                    <label>Address</label>
+                    <input type="text" id="custAddress" placeholder="Street Address" />
+                </div>
+                <div class="invoice-field">
+                    <label>City, State, ZIP</label>
+                    <input type="text" id="custCity" placeholder="City, ST, ZIP" />
+                </div>
+                <div class="invoice-field">
+                    <label>Phone</label>
+                    <input type="tel" id="custPhone" placeholder="(123) 456-7890" />
+                </div>
+                <div class="invoice-field">
+                    <label>Email</label>
+                    <input type="email" id="custEmail" placeholder="email@customer.com" />
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeCustomerModal()">Cancel</button>
+                    <button class="btn-primary" id="btnSaveCustomer">Save Customer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="/js/firebase-config.js"></script>
+    <script src="/js/invoice.js"></script>
+</body>
+
+</html>
