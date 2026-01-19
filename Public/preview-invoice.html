@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Preview — InvoiceFlow</title>
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/invoice.css" />
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">⚡</div>
+                <span class="brand-name">InvoiceFlow</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/index.html" class="nav-link">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="/create-invoice.html" class="nav-link">
+                    <span class="nav-icon">📝</span> New Invoice
+                </a>
+                <a href="/invoices.html" class="nav-link">
+                    <span class="nav-icon">📄</span> Invoices
+                </a>
+                <a href="/customers.html" class="nav-link">
+                    <span class="nav-icon">👥</span> Customers
+                </a>
+                <a href="/senders.html" class="nav-link">
+                    <span class="nav-icon">🏢</span> Senders
+                </a>
+                <a href="/products.html" class="nav-link">
+                    <span class="nav-icon">📦</span> Products
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-email" id="userEmail">user@email.com</div>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn" title="Sign out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="invoice-preview-container">
+                <!-- Actions -->
+                <div class="preview-actions">
+                    <a href="/index.html" class="btn-secondary">← Back to Dashboard</a>
+                    <button class="btn-secondary" id="btnPrint" onclick="window.print()">🖨 Print</button>
+                    <button class="btn-primary" id="btnDownloadPDF">📥 Download PDF</button>
+                </div>
+
+                <!-- Invoice Paper -->
+                <div class="invoice-paper" id="invoicePaper">
+                    <!-- Top: Company + Invoice Title -->
+                    <div class="invoice-top">
+                        <div>
+                            <div class="company-name" id="pvFromName">[Company Name]</div>
+                            <div class="company-details" id="pvFromDetails">
+                                [Address]<br />[City, ST, ZIP]<br />Phone: [phone]<br />Email: [email]
+                            </div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div class="invoice-title">INVOICE</div>
+                            <table class="invoice-meta-table">
+                                <tr>
+                                    <td>INVOICE #</td>
+                                    <td id="pvInvNum">—</td>
+                                </tr>
+                                <tr>
+                                    <td>DATE</td>
+                                    <td id="pvDate">—</td>
+                                </tr>
+                                <tr>
+                                    <td>CUSTOMER ID</td>
+                                    <td id="pvCustId">—</td>
+                                </tr>
+                                <tr>
+                                    <td>TERMS</td>
+                                    <td id="pvTerms">—</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Bill To / Ship To -->
+                    <div class="invoice-parties">
+                        <div class="party-block">
+                            <h3>Bill To</h3>
+                            <div class="party-info" id="pvBillTo">
+                                [Customer Details]
+                            </div>
+                        </div>
+                        <div class="party-block">
+                            <h3>Ship To</h3>
+                            <div class="party-info" id="pvShipTo">
+                                [Same as Bill To]
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Items Table -->
+                    <table class="preview-items-table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>P/N</th>
+                                <th>QTY</th>
+                                <th>Unit Price</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pvItemsBody">
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+
+                    <!-- Bottom: Notes + Totals -->
+                    <div class="preview-bottom">
+                        <div class="preview-notes">
+                            <h4>Comments / Notes / Payment Instructions</h4>
+                            <p id="pvNotes">—</p>
+                        </div>
+                        <div class="preview-totals">
+                            <div class="preview-totals-row"><span class="label">SUBTOTAL</span><span class="value"
+                                    id="pvSubtotal">₹0.00</span></div>
+                            <div class="preview-totals-row"><span class="label">DISCOUNT</span><span class="value"
+                                    id="pvDiscount">₹0.00</span></div>
+                            <div class="preview-totals-row"><span class="label">SUBTOTAL LESS DISCOUNT</span><span
+                                    class="value" id="pvSubLessDisc">₹0.00</span></div>
+                            <div class="preview-totals-row"><span class="label">TAX RATE</span><span class="value"
+                                    id="pvTaxRate">0%</span></div>
+                            <div class="preview-totals-row"><span class="label">TOTAL TAX</span><span class="value"
+                                    id="pvTaxAmount">₹0.00</span></div>
+                            <div class="preview-totals-row"><span class="label">SHIPPING</span><span class="value"
+                                    id="pvShipping">₹0.00</span></div>
+                            <div class="preview-totals-row grand-total"><span class="label">BALANCE DUE</span><span
+                                    class="value" id="pvBalanceDue">₹0.00</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- html2pdf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="/js/firebase-config.js"></script>
+    <script src="/js/preview.js"></script>
+</body>
+
+</html>
