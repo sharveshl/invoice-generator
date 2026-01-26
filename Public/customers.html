@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customers — InvoiceFlow</title>
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/invoice.css" />
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">⚡</div>
+                <span class="brand-name">InvoiceFlow</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/index.html" class="nav-link">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="/create-invoice.html" class="nav-link">
+                    <span class="nav-icon">📝</span> New Invoice
+                </a>
+                <a href="/invoices.html" class="nav-link">
+                    <span class="nav-icon">📄</span> Invoices
+                </a>
+                <a href="/customers.html" class="nav-link active">
+                    <span class="nav-icon">👥</span> Customers
+                </a>
+                <a href="/senders.html" class="nav-link">
+                    <span class="nav-icon">🏢</span> Senders
+                </a>
+                <a href="/products.html" class="nav-link">
+                    <span class="nav-icon">📦</span> Products
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-email" id="userEmail">user@email.com</div>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn" title="Sign out">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Customers</h1>
+                    <p>Manage your customer list</p>
+                </div>
+                <button class="btn-primary" id="btnAddCustomer">
+                    <span>+</span> Add Customer
+                </button>
+            </div>
+
+            <!-- Customers Table -->
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Company</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>City</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+                <div class="empty-state" id="emptyState" style="display:none;">
+                    <div class="empty-icon">👥</div>
+                    <p>No customers yet. Add your first customer!</p>
+                    <button class="btn-primary" onclick="openModal()">+ Add Customer</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Customer Modal -->
+    <div class="modal-overlay" id="customerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Customer</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-form">
+                <input type="hidden" id="editId" />
+                <div class="invoice-field">
+                    <label>Name *</label>
+                    <input type="text" id="custName" placeholder="Customer Name" />
+                </div>
+                <div class="invoice-field">
+                    <label>Company</label>
+                    <input type="text" id="custCompany" placeholder="Company Name" />
+                </div>
+                <div class="invoice-field">
+                    <label>Address</label>
+                    <input type="text" id="custAddress" placeholder="Street Address" />
+                </div>
+                <div class="invoice-field">
+                    <label>City, State, ZIP</label>
+                    <input type="text" id="custCity" placeholder="City, ST, ZIP" />
+                </div>
+                <div class="invoice-field">
+                    <label>Phone</label>
+                    <input type="tel" id="custPhone" placeholder="(123) 456-7890" />
+                </div>
+                <div class="invoice-field">
+                    <label>Email</label>
+                    <input type="email" id="custEmail" placeholder="email@customer.com" />
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="btn-primary" id="btnSaveCustomer">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal" style="max-width:400px;text-align:center;">
+            <div style="font-size:48px;margin-bottom:16px;">⚠️</div>
+            <h2 style="margin-bottom:8px;">Delete Customer?</h2>
+            <p style="color:#9ca3af;font-size:14px;margin-bottom:24px;">This action cannot be undone. The customer will
+                be permanently removed.</p>
+            <input type="hidden" id="deleteId" />
+            <div class="modal-actions" style="justify-content:center;">
+                <button class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn-primary" id="btnConfirmDelete"
+                    style="background:linear-gradient(135deg,#ef4444,#f87171);">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="/js/firebase-config.js"></script>
+    <script src="/js/customers.js"></script>
+</body>
+
+</html>
