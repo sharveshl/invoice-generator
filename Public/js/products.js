@@ -108,7 +108,7 @@ function renderGrid() {
           </div>
           <div class="product-actions">
             <button class="btn-view" onclick="editProduct('${p.id}')" style="flex:1;">✏️ Edit</button>
-            <button class="btn-view" onclick="confirmDelete('${p.id}')" style="flex:1;border-color:rgba(239,68,68,0.2);color:#f87171;">🗑 Delete</button>
+            <button class="btn-view" onclick="confirmDelete('${p.id}')" style="flex:1;border-color:rgba(255,255,255,0.1);color:#6b7280;">🗑 Delete</button>
           </div>
         </div>
       </div>
@@ -140,7 +140,7 @@ function renderTable() {
         <td>
           <div style="display:flex;gap:8px;">
             <button class="btn-view" onclick="editProduct('${p.id}')">✏️ Edit</button>
-            <button class="btn-view" onclick="confirmDelete('${p.id}')" style="border-color:rgba(239,68,68,0.2);color:#f87171;">🗑</button>
+            <button class="btn-view" onclick="confirmDelete('${p.id}')" style="border-color:rgba(255,255,255,0.1);color:#6b7280;">🗑</button>
           </div>
         </td>
       </tr>
@@ -269,7 +269,7 @@ async function handleFileSelect(event) {
 
         fillBar.style.width = "100%";
         statusText.textContent = "✓ Uploaded successfully!";
-        statusText.style.color = "#4ade80";
+        statusText.style.color = "#d1d5db";
 
         // Store the uploaded URL and set it in the hidden URL field
         currentImageUrl = data.imageUrl;
@@ -287,14 +287,14 @@ async function handleFileSelect(event) {
         }, 2000);
     } catch (err) {
         fillBar.style.width = "100%";
-        fillBar.style.background = "linear-gradient(90deg, #ef4444, #f87171)";
+        fillBar.style.background = "linear-gradient(90deg, #6b7280, #4b5563)";
         statusText.textContent = "✕ Upload failed: " + err.message;
-        statusText.style.color = "#f87171";
+        statusText.style.color = "#6b7280";
 
         setTimeout(() => {
             progressDiv.style.display = "none";
             fillBar.style.width = "0%";
-            fillBar.style.background = "linear-gradient(90deg, #6366f1, #a5b4fc)";
+            fillBar.style.background = "linear-gradient(90deg, #ffffff, #9ca3af)";
             statusText.textContent = "Uploading...";
             statusText.style.color = "#6b7280";
         }, 3000);

@@ -337,7 +337,7 @@ function calcRow(input) {
     if (productSelect && productSelect.value) {
         const product = productsList.find((p) => p.id === productSelect.value);
         if (product && qty > product.stock) {
-            row.querySelector(".item-stock").style.color = "#f87171";
+            row.querySelector(".item-stock").style.color = "#6b7280";
         } else {
             row.querySelector(".item-stock").style.color = "#6b7280";
         }

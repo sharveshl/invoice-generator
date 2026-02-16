@@ -65,7 +65,7 @@ function renderTable() {
         <td>
           <div style="display:flex;gap:8px;">
             <button class="btn-view" onclick="editCustomer('${c.id}')">✏️ Edit</button>
-            <button class="btn-view" onclick="confirmDelete('${c.id}')" style="border-color:rgba(239,68,68,0.2);color:#f87171;">🗑 Delete</button>
+            <button class="btn-view" onclick="confirmDelete('${c.id}')" style="border-color:rgba(255,255,255,0.1);color:#6b7280;">🗑 Delete</button>
           </div>
         </td>
       </tr>

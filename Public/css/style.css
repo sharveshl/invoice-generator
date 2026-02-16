@@ -10,25 +10,25 @@
 }
 
 :root {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #12121a;
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
   --bg-card: rgba(255, 255, 255, 0.04);
   --bg-card-hover: rgba(255, 255, 255, 0.06);
   --border-color: rgba(255, 255, 255, 0.08);
-  --border-focus: rgba(99, 102, 241, 0.5);
+  --border-focus: rgba(255, 255, 255, 0.35);
   --text-primary: #f1f1f4;
   --text-secondary: #9ca3af;
   --text-muted: #6b7280;
-  --accent: #6366f1;
-  --accent-hover: #818cf8;
-  --accent-glow: rgba(99, 102, 241, 0.25);
+  --accent: #ffffff;
+  --accent-hover: #d1d5db;
+  --accent-glow: rgba(255, 255, 255, 0.12);
   --error: #ef4444;
   --error-bg: rgba(239, 68, 68, 0.1);
-  --success: #22c55e;
-  --success-bg: rgba(34, 197, 94, 0.1);
+  --success: #d1d5db;
+  --success-bg: rgba(255, 255, 255, 0.06);
   --radius: 12px;
   --radius-lg: 16px;
-  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
   --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -62,14 +62,14 @@ body {
   position: absolute;
   border-radius: 50%;
   filter: blur(100px);
-  opacity: 0.3;
+  opacity: 0.15;
   animation: orbit 20s ease-in-out infinite;
 }
 
 .bg-gradient .orb-1 {
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+  background: radial-gradient(circle, #ffffff 0%, transparent 70%);
   top: -150px;
   right: -100px;
   animation-delay: 0s;
@@ -78,7 +78,7 @@ body {
 .bg-gradient .orb-2 {
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, #a78bfa 0%, transparent 70%);
+  background: radial-gradient(circle, #d1d5db 0%, transparent 70%);
   bottom: -100px;
   left: -100px;
   animation-delay: -7s;
@@ -87,7 +87,7 @@ body {
 .bg-gradient .orb-3 {
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+  background: radial-gradient(circle, #9ca3af 0%, transparent 70%);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -95,10 +95,23 @@ body {
 }
 
 @keyframes orbit {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  25% { transform: translate(40px, -30px) scale(1.05); }
-  50% { transform: translate(-20px, 40px) scale(0.95); }
-  75% { transform: translate(30px, 20px) scale(1.02); }
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate(40px, -30px) scale(1.05);
+  }
+
+  50% {
+    transform: translate(-20px, 40px) scale(0.95);
+  }
+
+  75% {
+    transform: translate(30px, 20px) scale(1.02);
+  }
 }
 
 /* ========== Auth Container ========== */
@@ -126,6 +139,7 @@ body {
     opacity: 0;
     transform: translateY(24px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -144,13 +158,13 @@ body {
 .auth-logo .logo-icon {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  background: linear-gradient(135deg, #ffffff, #9ca3af);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  color: #fff;
+  color: #000;
   font-weight: 700;
 }
 
@@ -264,8 +278,8 @@ body {
 .btn-submit {
   width: 100%;
   padding: 13px 24px;
-  background: linear-gradient(135deg, var(--accent), #818cf8);
-  color: #fff;
+  background: linear-gradient(135deg, #ffffff, #d1d5db);
+  color: #000;
   border: none;
   border-radius: var(--radius);
   font-family: var(--font);
@@ -280,7 +294,7 @@ body {
 
 .btn-submit:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px var(--accent-glow);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.12);
 }
 
 .btn-submit:active {
@@ -299,8 +313,8 @@ body {
   display: none;
   width: 20px;
   height: 20px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #fff;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  border-top-color: #000;
   border-radius: 50%;
   animation: spin 0.6s linear infinite;
   margin: 0 auto;
@@ -315,7 +329,9 @@ body {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ========== Messages ========== */
@@ -339,12 +355,19 @@ body {
   display: block;
   background: var(--success-bg);
   color: var(--success);
-  border: 1px solid rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ========== Footer Link ========== */
@@ -356,14 +379,14 @@ body {
 }
 
 .auth-footer a {
-  color: var(--accent-hover);
+  color: #ffffff;
   text-decoration: none;
   font-weight: 500;
   transition: var(--transition);
 }
 
 .auth-footer a:hover {
-  color: #a5b4fc;
+  color: #d1d5db;
   text-decoration: underline;
 }
 

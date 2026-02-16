@@ -2,7 +2,7 @@
 
 /* ========== Invoice Form Styles ========== */
 .form-section {
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 14px;
     padding: 28px;
@@ -53,7 +53,7 @@
 .invoice-field textarea {
     width: 100%;
     padding: 10px 14px;
-    background: rgba(18, 18, 26, 0.8);
+    background: rgba(10, 10, 10, 0.8);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 8px;
     color: #f1f1f4;
@@ -71,8 +71,8 @@
 .invoice-field input:focus,
 .invoice-field select:focus,
 .invoice-field textarea:focus {
-    border-color: rgba(99, 102, 241, 0.5);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
 }
 
 .invoice-field textarea {
@@ -92,10 +92,10 @@
 
 .btn-add-new {
     padding: 10px 14px;
-    background: rgba(99, 102, 241, 0.12);
-    border: 1px solid rgba(99, 102, 241, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 8px;
-    color: #a5b4fc;
+    color: #d1d5db;
     font-size: 18px;
     cursor: pointer;
     transition: 0.2s ease;
@@ -106,7 +106,7 @@
 }
 
 .btn-add-new:hover {
-    background: rgba(99, 102, 241, 0.2);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 /* ========== Items Table ========== */
@@ -128,7 +128,7 @@
     color: #fff;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    background: #1a6b2c;
+    background: #1a1a1a;
 }
 
 .items-table thead th:first-child {
@@ -148,7 +148,7 @@
 .items-table tbody td input {
     width: 100%;
     padding: 9px 10px;
-    background: rgba(18, 18, 26, 0.6);
+    background: rgba(10, 10, 10, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 6px;
     color: #f1f1f4;
@@ -159,19 +159,19 @@
 }
 
 .items-table tbody td input:focus {
-    border-color: rgba(99, 102, 241, 0.4);
+    border-color: rgba(255, 255, 255, 0.25);
 }
 
 .items-table tbody td input.amount-field {
     background: rgba(255, 255, 255, 0.02);
-    color: #a5b4fc;
+    color: #ffffff;
     font-weight: 600;
 }
 
 .items-table tbody td select.item-product {
     width: 100%;
     padding: 9px 10px;
-    background: rgba(18, 18, 26, 0.6);
+    background: rgba(10, 10, 10, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 6px;
     color: #f1f1f4;
@@ -183,7 +183,7 @@
 }
 
 .items-table tbody td select.item-product:focus {
-    border-color: rgba(99, 102, 241, 0.4);
+    border-color: rgba(255, 255, 255, 0.25);
 }
 
 .btn-remove-row {
@@ -252,7 +252,7 @@
 .totals-row input {
     width: 130px;
     padding: 8px 12px;
-    background: rgba(18, 18, 26, 0.6);
+    background: rgba(10, 10, 10, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 6px;
     color: #f1f1f4;
@@ -264,22 +264,22 @@
 }
 
 .totals-row input:focus {
-    border-color: rgba(99, 102, 241, 0.4);
+    border-color: rgba(255, 255, 255, 0.25);
 }
 
 .totals-row.readonly input {
     background: transparent;
     border-color: transparent;
-    color: #a5b4fc;
+    color: #ffffff;
     font-weight: 600;
 }
 
 .totals-row.balance-due {
-    border: 2px solid #1a6b2c;
+    border: 2px solid rgba(255, 255, 255, 0.15);
     border-radius: 8px;
     padding: 14px 12px;
     margin-top: 8px;
-    background: rgba(26, 107, 44, 0.08);
+    background: rgba(255, 255, 255, 0.04);
 }
 
 .totals-row.balance-due label {
@@ -291,7 +291,7 @@
 .totals-row.balance-due .balance-value {
     font-size: 20px;
     font-weight: 700;
-    color: #22c55e;
+    color: #ffffff;
 }
 
 /* ========== Actions Bar ========== */
@@ -330,7 +330,7 @@
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
@@ -347,7 +347,7 @@
 }
 
 .modal {
-    background: #12121a;
+    background: #0a0a0a;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
     padding: 32px;
@@ -449,7 +449,7 @@
 .invoice-title {
     font-size: 36px;
     font-weight: 700;
-    color: #1a6b2c;
+    color: #1a1a1a;
     text-align: right;
 }
 
@@ -465,7 +465,7 @@
 }
 
 .invoice-meta-table td:first-child {
-    background: #1a6b2c;
+    background: #1a1a1a;
     color: #fff;
     font-weight: 600;
     text-transform: uppercase;
@@ -485,7 +485,7 @@
 }
 
 .party-block h3 {
-    background: #1a6b2c;
+    background: #1a1a1a;
     color: #fff;
     padding: 6px 12px;
     font-size: 12px;
@@ -510,7 +510,7 @@
 }
 
 .preview-items-table thead th {
-    background: #1a6b2c;
+    background: #1a1a1a;
     color: #fff;
     padding: 10px 12px;
     font-size: 11px;
@@ -589,7 +589,7 @@
 }
 
 .preview-totals-row.grand-total {
-    background: #1a6b2c;
+    background: #1a1a1a;
     color: #fff;
     padding: 10px 12px;
     margin-top: 6px;
